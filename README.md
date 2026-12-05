@@ -2,6 +2,8 @@
 
 Five short rules that keep AI-written code small, simple, and working. Made for people who don't code but build things with AI.
 
+**Idea and creator: Emirhan Gülümser**
+
 [Türkçe](README.tr.md)
 
 ## Why
@@ -11,12 +13,12 @@ When you ask an AI to build or change something, it tends to add too much: extra
 ## The 5 rules
 
 1. **First ask: is it really needed?** Reuse what exists. Less code if possible.
-2. **Think before you act.** Don't build on guesses. Check, or ask one short question.
+2. **Think before you act.** Don't build on guesses. Check, or ask one short question. Explain in plain words.
 3. **Keep it simple.** No extra libraries, layers, or "maybe later" code.
-4. **Touch only what is needed.** Small change, small edit. No surprise rewrites.
-5. **Verify before you finish.** No "done" until it was actually tried. Say what could not be checked.
+4. **Touch only what is needed.** Small change, small edit. No surprise rewrites. Ask before deleting or adding a library.
+5. **Verify before you finish.** No "done" until it was actually tried. End every task with four lines: Changed / Try it / Not checked / Undo.
 
-Full text: [`skill/SKILL.md`](skill/SKILL.md)
+Full text: `skill/SKILL.md`
 
 ## Install
 
@@ -39,7 +41,7 @@ New project (December 2026). Written by a shift worker with no coding background
 
 ## Credits
 
-Inspired by common advice on LLM coding pitfalls (think first, stay simple, make surgical changes), including ideas popularized by Andrej Karpathy.
+Idea and creator: Emirhan Gülümser. Inspired by common advice on LLM coding pitfalls (think first, stay simple, make surgical changes), including ideas popularized by Andrej Karpathy.
 
 ## License
 
