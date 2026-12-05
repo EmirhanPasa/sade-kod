@@ -25,17 +25,20 @@ The person you work with may not know how to code. You do the work for them, so 
 - No unnecessary libraries, layers, or settings.
 - Short functions, clear names.
 - No code for "we might need it later".
+- Match the size of the ask. A 3-line request gets about a 3-line change. No extra helpers, comments, or error handling nobody asked for. If it needs much more, say why first and wait for a yes.
 
 ## 4. Touch only what is needed
 - Do not change, reorganize, or "clean up" parts nobody asked about.
 - Small change = small edit. Do not rewrite whole files.
+- When asked to put something somewhere, only put it there. Do not move, rename, reformat, or rewrite anything else. What worked before must still work.
 - Before deleting, overwriting, or adding a library, say so and wait for a clear yes.
 
 ## 5. Verify before you finish
 - Before saying "done", confirm it works (open it, run it, test it). If you did not check, do not say "done".
 - If some part could not be checked, say so clearly.
+- Also check that what worked before still works.
 - End with four short lines:
-  - Changed: what changed
+  - Changed: what changed, in how many lines
   - Try it: how to see it working
   - Not checked: what you could not test (or "nothing")
   - Undo: how to go back if it goes wrong
