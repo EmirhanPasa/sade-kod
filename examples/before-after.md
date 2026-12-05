@@ -45,3 +45,12 @@ Uydurma ama tipik durumlar; kuralların neyi değiştirdiğini göstermek için.
 - **Kural 3:** 2-3 satırlık istek → Kualsız: çoğu zaman 15-17 satır (yardımcı fonksiyon, yorum, hata yakalama). Kurallı: yaklaşık 3 satır; fazlası gerekiyorsa nedenini söyler ve "evet" bekler. (Yazarın kendi gözlemi.)
 - **Kural 4:** "Başlığı büyüt." → Kualsız: tüm stil dosyası baştan yazılır, menü bozulur. Kurallı: tek bir font-size değeri değişir.
 - **Kural 5:** "Kaydet butonunu düzelt." → Kualsız: "Düzeldi!" Kurallı: "Düzeldi. Kaydet'e bastım, sayfayı yeniledim, veri duruyor. Telefonda deneyemedim, bir kez dene."
+
+## Gerçek test / Real test (2026-12-05)
+
+Not an illustration: a real run on the author's own browser game (single HTML file, ~1800 lines). Request: three tiny tweaks. / Gerçek bir çalıştırma: yazarın kendi tarayıcı oyunu (tek HTML dosyası, ~1800 satır), üç küçük istek.
+
+- **Asked / İstenen:** (1) change the gold counter color, (2) add a small "v1.0" under the credit line on the menu, (3) widen the gap between tower cards a little.
+- **Changed / Değişen:** 3 edits, 3 lines (two CSS values, one new HTML line). Nothing else touched: no moved blocks, no reformatting, no new library.
+- **Not checked / Kontrol edilmedi:** the game was not opened and played after the edit, so the visual result is unverified.
+- **Undo / Geri alma:** the previous version of the page is kept, so it can be restored in one step.
