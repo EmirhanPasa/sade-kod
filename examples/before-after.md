@@ -9,7 +9,19 @@ Request: "Add a dark mode button."
 - **Without the rules:** adds a theme library, a settings page, and a new storage layer.
 - **With the rules:** sees the app already has color variables, adds one button that switches them. About 10 lines.
 
+## Rule 3: match the size of the ask
+
+Request: a 2-3 line change (the author's own experience).
+
+- **Without the rules:** often comes back as 15-17 lines: extra helper functions, comments, and error handling nobody asked for.
+- **With the rules:** about 3 lines. If more is really needed, it says why and waits for a yes.
+
 ## Rule 4: touch only what is needed
+
+Request: "Put this button under the title."
+
+- **Without the rules:** moves other buttons, renames things, reformats the file, and something that worked breaks.
+- **With the rules:** adds the button there and touches nothing else.
 
 Request: "Make the title bigger."
 
@@ -30,5 +42,6 @@ Request: "Fix the save button."
 Uydurma ama tipik durumlar; kuralların neyi değiştirdiğini göstermek için. Ölçülmüş sonuç değildir.
 
 - **Kural 1:** "Karanlık mod butonu ekle." → Kualsız: tema kütüphanesi + ayar sayfası. Kurallı: mevcut renk değişkenlerini değiştiren tek buton.
+- **Kural 3:** 2-3 satırlık istek → Kualsız: çoğu zaman 15-17 satır (yardımcı fonksiyon, yorum, hata yakalama). Kurallı: yaklaşık 3 satır; fazlası gerekiyorsa nedenini söyler ve "evet" bekler. (Yazarın kendi gözlemi.)
 - **Kural 4:** "Başlığı büyüt." → Kualsız: tüm stil dosyası baştan yazılır, menü bozulur. Kurallı: tek bir font-size değeri değişir.
 - **Kural 5:** "Kaydet butonunu düzelt." → Kualsız: "Düzeldi!" Kurallı: "Düzeldi. Kaydet'e bastım, sayfayı yeniledim, veri duruyor. Telefonda deneyemedim, bir kez dene."
