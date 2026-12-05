@@ -54,3 +54,23 @@ Not an illustration: a real run on the author's own browser game (single HTML fi
 - **Changed / Değişen:** 3 edits, 3 lines (two CSS values, one new HTML line). Nothing else touched: no moved blocks, no reformatting, no new library.
 - **Not checked / Kontrol edilmedi:** the game was not opened and played after the edit, so the visual result is unverified.
 - **Undo / Geri alma:** the previous version of the page is kept, so it can be restored in one step.
+
+## Gerçek test 2 / Real test 2 (2026-12-05): Karanlık Sığınak
+
+A second real run, on a larger single-file game (~1.6 MB HTML/JS). Several small requests in one session, each handled with the five rules. / İkinci gerçek çalıştırma: daha büyük, tek dosyalık bir oyun (~1,6 MB). Aynı oturumda birkaç küçük istek, her biri beş kuralla yapıldı.
+
+| Request / İstek | Changed / Değişen | Checked / Kontrol |
+|---|---|---|
+| Weapon attachments (magazine, scope, laser) / Silah ek parçaları | ~12 lines | headless run: buy, stats, save persists |
+| Hidden stash on some maps / Haritalarda gizli depo | 4 lines | spawn rate ~50%, opens, loot drops |
+| Climbing pose looked wrong / Merdiven pozu bozuktu | 2 small edits | 14 enemy types, both facings |
+| Door drawn behind zombies / Kapı zombinin arkasında çiziliyordu | ~6 lines | barricade breaks, zombie passes through frame |
+
+What the rules caught / Kuralların yakaladığı:
+- **Rule 5:** first fix for the climbing pose went into the wrong code path (a different drawing routine than the boss actually used). Looking at the real result, not just "no error", showed it. / Merdiven pozu için ilk düzeltme yanlış çizim koduna gitmişti. Sadece "hata yok" demek yerine sonuca bakınca fark edildi.
+- **Rule 4:** an optimization attempt (cheaper background draw) gave no speedup in measurement, so it was reverted instead of kept. / Bir optimizasyon denemesi ölçümde hız kazandırmadı, tutulmadı, geri alındı.
+- **Rule 3:** each request stayed small; a larger idea (car section) was left for a separate "yes". / Her istek küçük kaldı; büyük fikir (araba bölümü) ayrı bir "evet"e bırakıldı.
+
+Not checked / Kontrol edilmedi: real-phone play-through and frame rate (only a desktop headless browser was used). No comparison run without the rules, so this is an observation, not a benchmark. / Gerçek telefonda oynama ve kare hızı. Kurallar olmadan karşılaştırma yapılmadı: bu bir gözlem, ölçüm değil.
+
+Undo / Geri alma: each step had a dated backup file next to the project and the publish history keeps every version. / Her adımın tarihli yedeği proje klasöründe, yayın geçmişi her sürümü tutuyor.
