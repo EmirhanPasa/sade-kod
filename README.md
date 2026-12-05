@@ -14,8 +14,8 @@ When you ask an AI to build or change something, it tends to add too much: extra
 
 1. **First ask: is it really needed?** Reuse what exists. Less code if possible.
 2. **Think before you act.** Don't build on guesses. Check, or ask one short question. Explain in plain words.
-3. **Keep it simple.** No extra libraries, layers, or "maybe later" code.
-4. **Touch only what is needed.** Small change, small edit. No surprise rewrites. Ask before deleting or adding a library.
+3. **Keep it simple.** No extra libraries, layers, or "maybe later" code. A 3-line ask gets about a 3-line change.
+4. **Touch only what is needed.** Small change, small edit. No surprise rewrites. Ask before deleting or adding a library. "Put it there" means only put it there.
 5. **Verify before you finish.** No "done" until it was actually tried. End every task with four lines: Changed / Try it / Not checked / Undo.
 
 Full text: `skill/SKILL.md`
