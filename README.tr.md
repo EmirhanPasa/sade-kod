@@ -12,28 +12,36 @@ Yapay zekaya bir şey yaptırınca genelde fazlasını ekler: gereksiz kütüpha
 
 ## 5 kural
 
-1. **Önce sor: Gerçekten gerekli mi?** Olanı kullan. Mümkünse daha az kod.
-2. **Önce düşün.** Tahminle ilerleme. Kontrol et ya da tek kısa soru sor. Sade anlat.
-3. **Basit tut.** Fazladan kütüphane, katman, "ileride lazım olur" kodu yok. 3 satırlık istek, yaklaşık 3 satırlık değişiklik.
-4. **Sadece gereken yere dokun.** Küçük değişiklik, küçük düzenleme. Habersiz baştan yazma yok. Silmeden ya da kütüphane eklemeden önce sor. "Şuraya koy" dersen sadece oraya koyar.
-5. **Bitirmeden kontrol et.** Denenmeden "bitti" yok. Her işi dört satırla bitir: Değişen / Dene / Kontrol edilmedi / Geri al.
+1. **Önce sor: Gerçekten gerekli mi?** Çalışanı yeniden kullan ve isteği karşılayan en küçük değişikliği yap.
+2. **Önce düşün.** İlgili davranışı kontrol et, sonucu etkileyen belirsizlik için tek kısa soru sor ve araç izinlerine uy.
+3. **Basit tut.** Küçük isteğe küçük değişiklik yap. Gereksiz yardımcı işlev, katman veya bağımlılık ekleme. Davranış sözleşmesi, doğruluk, güvenlik, veri bütünlüğü veya doğru sonuç bildirimi gerektiriyorsa hata yönetimi ekle.
+4. **Sadece gereken yere dokun.** Mevcut düzenlemeleri koru. Yetkilendirilmiş ve geri alınabilir değişikliklerde ilerle. Gerektiğinde yıkıcı işlem, önemli kapsam değişikliği veya yeni kütüphane için onay al.
+5. **Bitirmeden kontrol et.** İstenen davranışı ve bozulabilecek en yakın mevcut davranışı doğrula. Değişiklikleri Değişen / Dene / Kontrol edilmedi / Geri al satırlarıyla raporla.
 
 Tam metin: `skill/SKILL.tr.md`
 
 ## Kurulum
 
-Aynı kurallar, her araç için bir dosya. Kullandığını kopyala.
+- **Otomatik skill.** Claude Code, kurulu skill’i kod değiştirme isteğine göre seçebilir. Tetiklenme ajanın kararına bağlıdır.
+- **Manuel çağrı.** Claude Code’da belirli bir kod değişikliğinde kuralları yüklemek için `/sade-kod` komutunu kullan.
+- **Proje kuralları.** Kod işlerinde sürekli proje talimatı istiyorsan aşağıdaki `CLAUDE.md`, `AGENTS.md` veya Cursor yolunu seç. Claude Code denetiminde sürekli proje kuralının sadelik ve raporlamaya etkisi skill çağrısına göre daha zayıf ve tutarsızdı.
+
+Her ajan için tek kurulum yöntemi seç. Hedef dosyada mevcut talimatlar varsa onları koru ve beş kuralı bir Sade Kod başlığı altında ekle. Sade Kod bölümü zaten varsa yalnız o bölümü güncelle. Cursor’da mevcut kuralın YAML başlığını koru ve yalnız Sade Kod bölümünü güncelle. Skill için tek dil seç ve tek YAML başlığı kullan.
+
+Örneğin `AGENTS.md` dosyanda derleme ve test komutları varsa bu talimatları yerinde bırak ve Sade Kod bölümünü altlarına ekle.
 
 | Araç | Ne kopyalanır | Nereye |
 |---|---|---|
-| Claude Code (skill) | `skill/SKILL.tr.md` (adını `SKILL.md` yap) | `~/.claude/skills/sade-kod/SKILL.md` |
+| Claude Code (skill) | `skill/SKILL.tr.md` dosyasını `SKILL.md` adıyla ve `skill/references/` klasörüyle birlikte kopyala | `~/.claude/skills/sade-kod/` |
 | Claude Code (tek proje) | `CLAUDE.md` | projenin ana klasörü |
 | Codex ve `AGENTS.md` okuyan araçlar | `AGENTS.md` | projenin ana klasörü |
 | Cursor | `.cursor/rules/sade-kod.mdc` | projende aynı yol |
 
 ## Örnekler
 
-[`examples/before-after.md`](examples/before-after.md)
+[`skill/references/before-after.md`](skill/references/before-after.md)
+
+Güvendiğin bir Python adayını yalıtılmış bir ortamda değerlendirmek için `python examples/test_simplicity.py average aday.py` çalıştır. Senaryolar `average`, `average-empty`, `divide` ve `divide-zero`. Betik aday kodunu çalıştırır, davranış sözleşmesini kontrol eder ve geçen adayın kod satırlarını sayar.
 
 ## Durum
 
@@ -45,4 +53,4 @@ Fikir ve yapım: Emirhan Gülümser. LLM ile kod yazarken sık görülen hatalar
 
 ## Lisans
 
-MIT
+Community sürümü ücretsizdir ve [MIT lisansı](LICENSE) ile açık kaynak olarak dağıtılır.
