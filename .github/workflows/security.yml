@@ -1,0 +1,58 @@
+name: Security checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to verify against its published ZIP, for example v1.1.0. Leave empty to run the repository checks only."
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check_security.py
+
+  verify-release:
+    name: Published ZIP matches its tag
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.tag != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Check the tag format
+        run: echo "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'
+      - name: Get the check script from the default branch
+        uses: actions/checkout@v7
+        with:
+          path: tool
+          persist-credentials: false
+      # The first step already stopped the job unless the tag has the form vX.Y.Z.
+      - name: Get the sources at the release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
+          path: src
+          persist-credentials: false
+      - name: Download the published ZIP
+        run: curl --fail --silent --show-error --location --output sade-kod.zip "https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/sade-kod.zip"
+      - name: Compare the ZIP with the sources
+        working-directory: src
+        run: python3 ../tool/scripts/check_security.py release ../sade-kod.zip
