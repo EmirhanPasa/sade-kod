@@ -2,6 +2,8 @@
 
 Yapay zekanın yazdığı kodu küçük, basit ve çalışır tutan 5 kısa kural. Kod bilmeyip yapay zekayla bir şeyler üreten insanlar için.
 
+**Fikir ve yapım: Emirhan Gülümser**
+
 [English](README.md)
 
 ## Neden
@@ -11,12 +13,12 @@ Yapay zekaya bir şey yaptırınca genelde fazlasını ekler: gereksiz kütüpha
 ## 5 kural
 
 1. **Önce sor: Gerçekten gerekli mi?** Olanı kullan. Mümkünse daha az kod.
-2. **Önce düşün.** Tahminle ilerleme. Kontrol et ya da tek kısa soru sor.
+2. **Önce düşün.** Tahminle ilerleme. Kontrol et ya da tek kısa soru sor. Sade anlat.
 3. **Basit tut.** Fazladan kütüphane, katman, "ileride lazım olur" kodu yok.
-4. **Sadece gereken yere dokun.** Küçük değişiklik, küçük düzenleme. Habersiz baştan yazma yok.
-5. **Bitirmeden kontrol et.** Denenmeden "bitti" yok. Kontrol edemediğini söyle.
+4. **Sadece gereken yere dokun.** Küçük değişiklik, küçük düzenleme. Habersiz baştan yazma yok. Silmeden ya da kütüphane eklemeden önce sor.
+5. **Bitirmeden kontrol et.** Denenmeden "bitti" yok. Her işi dört satırla bitir: Değişen / Dene / Kontrol edilmedi / Geri al.
 
-Tam metin: [`skill/SKILL.tr.md`](skill/SKILL.tr.md)
+Tam metin: `skill/SKILL.tr.md`
 
 ## Kurulum
 
@@ -39,7 +41,7 @@ Yeni proje (Aralık 2026). Kod geçmişi olmayan, vardiyalı çalışan biri yaz
 
 ## Kaynak
 
-LLM ile kod yazarken sık görülen hatalara dair yaygın tavsiyelerden (önce düşün, basit kal, cerrah gibi değiştir) ve Andrej Karpathy'nin yaygınlaştırdığı fikirlerden esinlenildi.
+Fikir ve yapım: Emirhan Gülümser. LLM ile kod yazarken sık görülen hatalara dair yaygın tavsiyelerden (önce düşün, basit kal, cerrah gibi değiştir) ve Andrej Karpathy'nin yaygınlaştırdığı fikirlerden esinlenildi.
 
 ## Lisans
 
