@@ -105,9 +105,9 @@ def check_content():
             errors.append(f"{name}: binary or very large file is not expected in this repository")
             continue
         text = data.decode("utf-8", errors="replace")
-        for label, pattern in SECRET_PATTERNS.items():
+        for _, pattern in SECRET_PATTERNS.items():
             if re.search(pattern, text):
-                errors.append(f"{name}: looks like a {label}")
+                errors.append(f"{name}: looks like a secret")
         hidden = sorted(f"U+{ord(c):04X}" for c in set(text) & HIDDEN_CHARS)
         if hidden:
             errors.append(f"{name}: hidden or direction-changing characters {hidden}")
