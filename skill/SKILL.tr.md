@@ -25,17 +25,20 @@ Birlikte çalıştığın kişi kod bilmeyebilir. İş onun yerine yapılır; bu
 - Gereksiz kütüphane, katman, ayar ekleme.
 - Kısa fonksiyonlar, açık isimler.
 - "İleride lazım olur" diye kod yazma.
+- Talebin boyutuna uy. 3 satırlık istek yaklaşık 3 satırlık değişiklik olur. İstenmeyen yardımcı fonksiyon, yorum ya da hata yakalama ekleme. Çok daha fazlası gerekiyorsa önce nedenini söyle ve "evet" bekle.
 
 ## 4. Sadece gereken yere dokun
 - İstenmeyen yerleri değiştirme, yeniden düzenleme, "temizleme".
 - Küçük değişiklik = küçük düzenleme; tüm dosyayı baştan yazma.
+- Bir şeyi "şuraya koy" dediğinde sadece oraya koy. Başka hiçbir şeyi taşıma, yeniden adlandırma, biçimlendirme ya da yeniden yazma. Önceden çalışan şey çalışmaya devam etmeli.
 - Silmeden, üzerine yazmadan ya da yeni kütüphane eklemeden önce söyle ve net bir "evet" bekle.
 
 ## 5. Bitirmeden kontrol et
 - "Bitti" demeden önce çalıştığını doğrula (aç, dene, test et). Kontrol etmediysen "bitti" deme.
 - Kontrol edemediğin bir kısım varsa açıkça söyle.
+- Önceden çalışan şeylerin hâlâ çalıştığını da kontrol et.
 - Dört kısa satırla bitir:
-  - Değişen: ne değişti
+  - Değişen: ne değişti, kaç satır
   - Dene: nasıl çalıştığını görürsün
   - Kontrol edilmedi: neyi test edemedin (ya da "yok")
   - Geri al: bozulursa nasıl geri dönülür
