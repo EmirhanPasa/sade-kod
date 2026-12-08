@@ -1,6 +1,6 @@
 # Sade Kod (Simple Code)
 
-Five short rules that keep AI-written code small, simple, and working. Made for people who don't code but build things with AI.
+Five short rules (about 3.3 KB) that keep AI-written code small, simple, and working. Made for people who don't code but build things with AI.
 
 **Idea and creator: Emirhan Gülümser**
 
@@ -37,11 +37,59 @@ For example, if your `AGENTS.md` already contains build and test commands, leave
 | Codex and other agents that read `AGENTS.md` | `AGENTS.md` | your project's root folder |
 | Cursor | `.cursor/rules/sade-kod.mdc` | same path in your project |
 
+### Quick install (about 10 seconds)
+
+Run these in a terminal. They copy the skill; nothing else changes. If the destination folder already exists, move it aside first.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/EmirhanPasa/sade-kod && cd sade-kod
+# Claude Code
+mkdir -p ~/.claude/skills/sade-kod && cp -r skill/SKILL.md skill/references ~/.claude/skills/sade-kod/
+# Codex
+mkdir -p ~/.agents/skills/sade-kod && cp -r skill/SKILL.md skill/references ~/.agents/skills/sade-kod/
+```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/EmirhanPasa/sade-kod; cd sade-kod
+# Claude Code
+$d = "$env:USERPROFILE\.claude\skills\sade-kod"; New-Item -ItemType Directory -Force $d | Out-Null
+Copy-Item skill\SKILL.md, skill\references -Destination $d -Recurse -Force
+# Codex
+$d = "$env:USERPROFILE\.agents\skills\sade-kod"; New-Item -ItemType Directory -Force $d | Out-Null
+Copy-Item skill\SKILL.md, skill\references -Destination $d -Recurse -Force
+```
+
+**Cursor:** copy `.cursor/rules/sade-kod.mdc` to the same path in your project.
+
 ## Examples
 
 See [`skill/references/before-after.md`](skill/references/before-after.md).
 
 In an isolated environment, run `python examples/test_simplicity.py average candidate.py` on a trusted Python candidate. The cases are `average`, `average-empty`, `divide`, and `divide-zero`. The script executes the candidate, checks its behavior contract, and counts code lines when it passes.
+
+## Field evidence
+
+Real runs on the author's own browser games, not a benchmark. Full notes are in [`skill/references/before-after.md`](skill/references/before-after.md).
+
+*Karanlık Sığınak* (single-file HTML/JS game, about 1.6 MB), several small requests in one session:
+
+| Request | Changed | Checked |
+|---|---|---|
+| Weapon attachments (magazine, scope, laser) | ~12 lines | headless run: buy, stats, save persists |
+| Hidden stash on some maps | 4 lines | spawn rate ~50%, opens, loot drops |
+| Climbing pose looked wrong | 2 small edits | 14 enemy types, both facings |
+| Door drawn behind zombies | ~6 lines | barricade breaks, zombie passes through frame |
+
+What the rules caught:
+- **Rule 5:** the first fix for the climbing pose went into the wrong code path. Looking at the real result, not just "no error", showed it.
+- **Rule 4:** an optimization gave no speedup in measurement, so it was reverted instead of kept.
+- **Rule 3:** a new car section was outside the request and was left for a separate decision.
+
+Not checked: real-phone play-through and frame rate. There was no comparison run without the rules, so this is an observation, not a measurement.
 
 ## Status
 
