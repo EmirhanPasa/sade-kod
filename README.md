@@ -1,6 +1,6 @@
 # Sade Kod (Simple Code)
 
-Five short rules (about 3.3 KB) that keep AI-written code small, simple, and working. Made for people who don't code but build things with AI.
+Five short rules (about 4.2 KB) that keep AI-written code small, simple, and working. Made for people who don't code but build things with AI.
 
 **Idea and creator: Emirhan Gülümser**
 
