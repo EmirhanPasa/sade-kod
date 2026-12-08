@@ -1,6 +1,6 @@
 # Sade Kod
 
-Yapay zekanın yazdığı kodu küçük, basit ve çalışır tutan 5 kısa kural. Kod bilmeyip yapay zekayla bir şeyler üreten insanlar için.
+Yapay zekanın yazdığı kodu küçük, basit ve çalışır tutan 5 kısa kural (yaklaşık 3,3 KB). Kod bilmeyip yapay zekayla bir şeyler üreten insanlar için.
 
 **Fikir ve yapım: Emirhan Gülümser**
 
@@ -37,11 +37,61 @@ Her ajan için tek kurulum yöntemi seç. Hedef dosyada mevcut talimatlar varsa 
 | Codex ve `AGENTS.md` okuyan araçlar | `AGENTS.md` | projenin ana klasörü |
 | Cursor | `.cursor/rules/sade-kod.mdc` | projende aynı yol |
 
+### Hızlı kurulum (yaklaşık 10 saniye)
+
+Bunları terminalde çalıştır. Yalnız skill kopyalanır, başka bir şey değişmez. Hedef klasör zaten varsa önce kenara al.
+
+**macOS / Linux**
+
+```bash
+git clone https://github.com/EmirhanPasa/sade-kod && cd sade-kod
+# Claude Code
+mkdir -p ~/.claude/skills/sade-kod && cp -r skill/SKILL.md skill/references ~/.claude/skills/sade-kod/
+# Codex
+mkdir -p ~/.agents/skills/sade-kod && cp -r skill/SKILL.md skill/references ~/.agents/skills/sade-kod/
+```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/EmirhanPasa/sade-kod; cd sade-kod
+# Claude Code
+$d = "$env:USERPROFILE\.claude\skills\sade-kod"; New-Item -ItemType Directory -Force $d | Out-Null
+Copy-Item skill\SKILL.md, skill\references -Destination $d -Recurse -Force
+# Codex
+$d = "$env:USERPROFILE\.agents\skills\sade-kod"; New-Item -ItemType Directory -Force $d | Out-Null
+Copy-Item skill\SKILL.md, skill\references -Destination $d -Recurse -Force
+```
+
+Bu komutlar İngilizce skill'i kurar. Türkçe skill için `skill/SKILL.tr.md` dosyasını `SKILL.md` adıyla kopyala.
+
+**Cursor:** `.cursor/rules/sade-kod.mdc` dosyasını projende aynı yola kopyala.
+
 ## Örnekler
 
 [`skill/references/before-after.md`](skill/references/before-after.md)
 
 Güvendiğin bir Python adayını yalıtılmış bir ortamda değerlendirmek için `python examples/test_simplicity.py average aday.py` çalıştır. Senaryolar `average`, `average-empty`, `divide` ve `divide-zero`. Betik aday kodunu çalıştırır, davranış sözleşmesini kontrol eder ve geçen adayın kod satırlarını sayar.
+
+## Saha kanıtı
+
+Yazarın kendi tarayıcı oyunlarında gerçek çalıştırmalar. Ölçüm değil, gözlem. Tam notlar [`skill/references/before-after.md`](skill/references/before-after.md) dosyasında.
+
+*Karanlık Sığınak* (tek dosyalık HTML/JS oyun, yaklaşık 1,6 MB), aynı oturumda birkaç küçük istek:
+
+| İstek | Değişen | Kontrol |
+|---|---|---|
+| Silah ek parçaları (şarjör, dürbün, lazer) | ~12 satır | başsız çalıştırma: satın alma, istatistik, kayıt kalıcı |
+| Bazı haritalarda gizli depo | 4 satır | çıkma oranı ~%50, açılıyor, ganimet düşüyor |
+| Merdiven pozu bozuktu | 2 küçük düzenleme | 14 düşman türü, iki yön |
+| Kapı zombinin arkasında çiziliyordu | ~6 satır | barikat kırılıyor, zombi kareden geçiyor |
+
+Kuralların yakaladığı:
+- **Kural 5:** merdiven pozu için ilk düzeltme yanlış kod yoluna gitmişti. Sadece "hata yok" demek yerine gerçek sonuca bakınca fark edildi.
+- **Kural 4:** bir optimizasyon ölçümde hız kazandırmadı, tutulmadı, geri alındı.
+- **Kural 3:** yeni araba bölümü isteğin dışındaydı ve ayrı bir karara bırakıldı.
+
+Kontrol edilmedi: gerçek telefonda oynama ve kare hızı. Kurallar olmadan karşılaştırma yapılmadı, yani bu bir gözlem, ölçüm değil.
 
 ## Durum
 
