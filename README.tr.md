@@ -1,6 +1,6 @@
 # Sade Kod
 
-Yapay zekanın yazdığı kodu küçük, basit ve çalışır tutan 5 kısa kural (yaklaşık 3,3 KB). Kod bilmeyip yapay zekayla bir şeyler üreten insanlar için.
+Yapay zekanın yazdığı kodu küçük, basit ve çalışır tutan 5 kısa kural (yaklaşık 4,2 KB). Kod bilmeyip yapay zekayla bir şeyler üreten insanlar için.
 
 **Fikir ve yapım: Emirhan Gülümser**
 
