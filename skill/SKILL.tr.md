@@ -4,7 +4,7 @@ description: Küçük veya büyük her kod değişikliğinde kullan. Yeni kod ya
 license: MIT
 metadata:
   author: Emirhan Gülümser
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Sade Kod

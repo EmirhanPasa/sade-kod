@@ -4,7 +4,7 @@ description: Use for any code change, small or large. Write new code, fix a bug,
 license: MIT
 metadata:
   author: Emirhan Gülümser
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Sade Kod (Simple Code)
